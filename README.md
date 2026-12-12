@@ -18,10 +18,10 @@ Ce projet propose une architecture de base de données relationnelle et analytiq
 
 ```mermaid
 erDiagram
-    CUSTOMERS ||--o{ ORDERS : passe
-    ORDERS ||--|{ ORDER_ITEMS : contient
-    PRODUCTS ||--o{ ORDER_ITEMS : figure_dans
-    CUSTOMERS {
+    customers ||--o{ orders : passe
+    orders ||--|{ order_items : contient
+    products ||--o{ order_items : figure_dans
+    customers {
         bigint customer_id PK
         text email UK
     }
@@ -92,8 +92,8 @@ Les résultats ce-dessous sont extraits de l'exécution du script [`03_kpi.sql`]
 | KPI | Valeur | Interprétation |
 |---|---|---|
 | **Nombre total de clients (`nb_clients`)** | **8** | Représente la taille actuelle de la base utilisateurs enregistrés sur la plateforme. |
-| **Part de clients Premium (`pct_premium`)** | **37,5 %** | Indique que plus d'un tiers des clients ont souscrit à l'offre payante, démontrant une forte adhésion au programme de fidélité, soit 3 clients sur 8|
-| **Chiffre d'affaires brut (`ca_brut`)** | **897,83 €** | Reflète le volume financier total généré par l'ensemble des lignes de commandes enregistrées. |
+| **Part de clients Premium (`pct_premium`)** | **37,5 %** | Indique que plus d'un tiers des clients ont souscrit à l'offre payante, soit 3 clients sur 8|
+| **Chiffre d'affaires brut (`ca_brut`)** | **897,83 €** | Reflète le volume financier total généré par la requête et exclut les commandes annulées. |
 | **Commandes par statut (`nb_commandes`)** | **5 `delivered`**, 2 `paid`, 1 `shipped`, 1 `pending`, 1 `cancelled` | Montre que 80 % des commandes (8 sur 10) sont validées ou en cours d'acheminement, avec un faible taux d'annulation (10 %). |
 
 ---
@@ -128,3 +128,4 @@ Prochaines évolutions analytiques prévues pour enrichir le dépôt :
 * [ ] **Window Functions avancées**
 * [ ] **Segmentation RFM**
 * [ ] **Automatisation Python**
+
