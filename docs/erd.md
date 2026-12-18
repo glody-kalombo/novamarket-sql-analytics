@@ -2,7 +2,6 @@
 
 ```mermaid
 erDiagram
-    customers ||--o{ orders : passe
     orders ||--|{ order_items : contient
     products ||--o{ order_items : figure_dans
     customers {
